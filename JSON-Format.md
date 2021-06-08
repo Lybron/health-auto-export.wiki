@@ -133,4 +133,48 @@ The `data` array attached to a health metric will contain a quantity value that 
 ]
 ```
 
+### Heart Rate Notifications
+
+Heart Rate Notification data is structured quite differently from other health metric data. At the top level, there is information regarding the start and end of the event. An event threshold is included for high and low heart rate events. 
+
+Additional metadata gathered during the heart rate event is included for hear rate and heart rate variation.
+
+```
+"name": <String>,
+"units": <String>,
+"data": [
+    "start": <Date (yyyy-MM-dd HH:mm:ss Z)>,
+    "end:: <Date (yyyy-MM-dd HH:mm:ss Z)>,
+    "threshold": <Number> (For high and low heart rate notifications)
+    "heartRate": [
+        {
+            "hr": <Number>,
+                "units": "bpm",
+                "timestamp": {
+                    "start": <Date (yyyy-MM-dd HH:mm:ss Z)>,
+                    "end": <Date (yyyy-MM-dd HH:mm:ss Z)>,
+                    "interval": {
+                        "duration": <Number>,
+                        "units": "s" (seconds)
+                    }
+                }
+        }
+    ],
+    "heartRateVariation": [
+        {
+            "hrv": <Number>,
+            "units": "ms",
+            "timestamp": [
+                "start": <Date (yyyy-MM-dd HH:mm:ss Z)>,
+                "end": <Date (yyyy-MM-dd HH:mm:ss Z)>,
+                "interval": [
+                    "duration": <Number>,
+                    "units": "s"
+                ]
+            ]
+        }
+    ]
+]
+```
+
 ## Workouts
