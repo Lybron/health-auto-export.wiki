@@ -69,7 +69,6 @@ The `data` array attached to a health metric will contain a quantity value that 
         "asleep": <Number>,
         "sleepStart": <Date (yyyy-MM-dd HH:mm:ss Z)>,
         "sleepEnd": <Date (yyyy-MM-dd HH:mm:ss Z)>,
-        "sleepEnd": <Date (yyyy-MM-dd HH:mm:ss Z)>,
         "sleepSource": <String>,
         "inBed": <Number>,
         "inBedStart": <Date (yyyy-MM-dd HH:mm:ss Z)>,
