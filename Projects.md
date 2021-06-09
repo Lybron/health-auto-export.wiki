@@ -1,4 +1,4 @@
-# Projects
+# User Projects
 
 Here you'll find a list of projects made by Health Auto Export users demonstrating how you can accomplish just about anything when you're empowered through your data. Build your own dashboards, integrate with home automations, you name it!
 
