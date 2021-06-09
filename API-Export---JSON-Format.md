@@ -87,7 +87,6 @@ The `data` array attached to a health metric will contain a quantity value that 
 ### Sexual Activity
 
 ```
-...
 "data": [
     {
         "date": <Date (yyyy-MM-dd HH:mm:ss Z)>,
@@ -131,38 +130,40 @@ Additional metadata gathered during the heart rate event is included for hear ra
 The `threshold` field is only included for high and low heart rate notifications)
 
 ```
-"data": [
-    "start": <Date (yyyy-MM-dd HH:mm:ss Z)>,
-    "end:: <Date (yyyy-MM-dd HH:mm:ss Z)>,
-    "threshold": <Number>,
-    "heartRate": [
-        {
-            "hr": <Number>,
-                "units": "bpm",
-                "timestamp": {
+[
+    {
+        "start": <Date (yyyy-MM-dd HH:mm:ss Z)>,
+        "end:: <Date (yyyy-MM-dd HH:mm:ss Z)>,
+        "threshold": <Number> (For high and low heart rate notifications)
+        "heartRate": [
+            {
+                "hr": <Number>,
+                    "units": "bpm",
+                    "timestamp": {
+                        "start": <Date (yyyy-MM-dd HH:mm:ss Z)>,
+                        "end": <Date (yyyy-MM-dd HH:mm:ss Z)>,
+                        "interval": {
+                            "duration": <Number>,
+                            "units": "s" (seconds)
+                        }
+                    }
+            }
+        ],
+        "heartRateVariation": [
+            {
+                "hrv": <Number>,
+                "units": "ms",
+                "timestamp": [
                     "start": <Date (yyyy-MM-dd HH:mm:ss Z)>,
                     "end": <Date (yyyy-MM-dd HH:mm:ss Z)>,
-                    "interval": {
+                    "interval": [
                         "duration": <Number>,
-                        "units": "s" (seconds)
-                    }
-                }
-        }
-    ],
-    "heartRateVariation": [
-        {
-            "hrv": <Number>,
-            "units": "ms",
-            "timestamp": [
-                "start": <Date (yyyy-MM-dd HH:mm:ss Z)>,
-                "end": <Date (yyyy-MM-dd HH:mm:ss Z)>,
-                "interval": [
-                    "duration": <Number>,
-                    "units": "s"
+                        "units": "s"
+                    ]
                 ]
-            ]
-        }
-    ]
+            }
+        ]
+    }
 ]
 ```
 
