@@ -13,4 +13,4 @@ For support issues, questions, or feature requests, [open an issue](https://gith
 - [API Export Configuration & Deep Linking](wiki/Configuration_&_Deep_Linking)
 - [API Export JSON Format](wiki/API_Export_JSON_Format)
 - [Supported Data](wiki/Supported_Data)
-- [Project](wiki/Projects)
+- [Projects](wiki/Projects)
