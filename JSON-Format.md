@@ -21,21 +21,17 @@ The `metrics` node contains an array of objects, each containing data for a part
 
 The `data` array attached to a health metric will contain a quantity value that corresponds to the associated `units` value, along with a timestamp:
 ```
-...
-"units",
 "data": [
     {
         "qty": <Number>,
         "date": <Date (yyyy-MM-dd HH:mm:ss Z)>
-    },
-    ...
+    }
 ]
 ```
 
 ### Blood Pressure
 
 ```
-...
 "data": [
     {
         "date": <Date (yyyy-MM-dd HH:mm:ss Z)>,
@@ -48,7 +44,6 @@ The `data` array attached to a health metric will contain a quantity value that 
 ### Heart Rate
 
 ```
-...
 "data": [
     {
         "date": <Date (yyyy-MM-dd HH:mm:ss Z)>,
@@ -62,7 +57,6 @@ The `data` array attached to a health metric will contain a quantity value that 
 ### Sleep Analysis
 
 ```
-...
 "data": [
     {
         "date": <Date (yyyy-MM-dd)>,
@@ -81,7 +75,6 @@ The `data` array attached to a health metric will contain a quantity value that 
 ### Blood Glucose
 
 ```
-...
 "data": [
     {
         "date": <Date (yyyy-MM-dd HH:mm:ss Z)>,
@@ -90,8 +83,6 @@ The `data` array attached to a health metric will contain a quantity value that 
     }
 ]
 ```
-
-### Heart Rate Notifications
 
 ### Sexual Activity
 
@@ -110,7 +101,6 @@ The `data` array attached to a health metric will contain a quantity value that 
 ### Handwashing
 
 ```
-...
 "data": [
     {
         "date": <Date (yyyy-MM-dd HH:mm:ss Z)>,
@@ -123,7 +113,6 @@ The `data` array attached to a health metric will contain a quantity value that 
 ### Toothbrushing
 
 ```
-...
 "data": [
     {
         "date": <Date (yyyy-MM-dd HH:mm:ss Z)>,
@@ -139,13 +128,13 @@ Heart Rate Notification data is structured quite differently from other health m
 
 Additional metadata gathered during the heart rate event is included for hear rate and heart rate variation.
 
+The `threshold` field is only included for high and low heart rate notifications)
+
 ```
-"name": <String>,
-"units": <String>,
 "data": [
     "start": <Date (yyyy-MM-dd HH:mm:ss Z)>,
     "end:: <Date (yyyy-MM-dd HH:mm:ss Z)>,
-    "threshold": <Number> (For high and low heart rate notifications)
+    "threshold": <Number>,
     "heartRate": [
         {
             "hr": <Number>,
