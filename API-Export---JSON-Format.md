@@ -11,7 +11,7 @@ JSON data exported will follow the format described below. All data will be enca
 
 ## Health Metrics
 
-The `metrics` node contains an array of objects, each containing data for a particular health metric. Most health metrics data follows a common structure. Exceptions to this format are also documented below:
+The `metrics` field is an array of objects, each containing data for a particular health metric. Most health metrics data follows a common structure. Exceptions to this format are also documented below:
 
 ### Common Format
 
@@ -168,7 +168,7 @@ The `threshold` field is only included for high and low heart rate notifications
 
 ## Workouts
 
-The `workouts` node contains an array of objects, each containing data for a particular workout. Workouts follow a common structure. Units for a particular field can be variable, depending on user unit preferences, and denoted as `<String>`, or units can fixed and expressed by a hardcoded value.
+The `workouts` field is an array of objects, each containing data for a particular workout. Workouts follow a common structure. Units for a particular field can be variable, depending on user unit preferences (e.g. "kcal" vs "kJ"), and denoted as `<String>`, or units can fixed and expressed by a hardcoded value.
 
 ```
 [
