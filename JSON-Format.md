@@ -178,3 +178,96 @@ Additional metadata gathered during the heart rate event is included for hear ra
 ```
 
 ## Workouts
+
+The `workouts` node contains an array of objects, each containing data for a particular workout. Workouts follow a common structure. Units for a particular field can be variable, depending on user unit preferences, and denoted as `<String>`, or units can fixed and expressed by a hardcoded value.
+
+```
+[
+    {
+        "name": <String>,
+        "start": <Date (yyyy-MM-dd HH:mm:ss Z)>,
+        "end": <Date (yyyy-MM-dd HH:mm:ss Z)>,
+        "heartRateData": [
+            "date": <Date (yyyy-MM-dd HH:mm:ss Z)>
+            "qty": <Number>,
+            "units": "count"
+        ],
+        "heartRateRecovery": [
+            {
+                "date": <Date (yyyy-MM-dd HH:mm:ss Z)>
+                "qty": <Number>,
+                "units": "count"
+            }
+        ],
+        "route": [
+            {
+                "lat": <Number>,
+                "lon": <Number>,
+                "altitude": <Number (in meters)>,
+                "timestamp" <Date (yyyy-MM-dd HH:mm:ss Z)>
+            }
+        ],
+        "totalEnergy": {
+            "qty": <Number>,
+            "units": <String>
+        },
+        "activeEnergy": {
+            "units": <String>,
+            "qty": <Number>
+        },
+        "maxHeartRate": {
+            "qty": <Number>,
+            "units": "bpm"
+        },
+        "avgHeartRate": {
+            "qty": <Number>,
+            "units": "bpm"
+        },
+        "stepCount": {
+            "qty": <Number>,
+            "units": "steps"
+        },
+        "stepCadence": {
+            "qty": <Number>,
+            "units": "spm"
+        },
+        "totalSwimmingStrokeCount": {
+            "qty": <Number>,
+            "units": "count"
+        },
+        "swimCadence": {
+            "qty": <Number>,
+            "units": "spm"
+        },
+        "distance": {
+            "qty": <Number>,
+            "units": <String>
+        },
+        "speed": {
+            "qty": <Number>,
+            "units": <String>
+        },
+        "flightsClimbed": {
+            "qty": <Number>,
+            "units": "count"
+        },
+        "intesity": {
+            "qty": <Number>,
+            "units": "MET"
+        },
+        "temperature": {
+            "qty": <Number>,
+            "units": <String>
+        },
+        "humidity": {
+            "qty": <Number>,
+            "units": "%"
+        },
+        "elevation": {
+            "ascent": <Number>,
+            "descent": <Number>,
+            "units": <String>
+        }
+    }
+]
+```
