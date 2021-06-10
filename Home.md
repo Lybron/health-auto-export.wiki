@@ -11,6 +11,6 @@ For support issues, questions, or feature requests, [open an issue](https://gith
 ## Table of Contents
 
 - [API Export Configuration & Deep Linking](wiki/Configuration_&_Deep_Linking)
-- [API Export JSON Format](wiki/API_Export_JSON_Format)
+- [API Export JSON Format](wiki/API-Export---JSON-Format)
 - [Supported Data](wiki/Supported_Data)
 - [Projects](wiki/Projects)
