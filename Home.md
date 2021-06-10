@@ -10,7 +10,7 @@ For support issues, questions, or feature requests, [open an issue](https://gith
 
 ## Table of Contents
 
-- [API Export Configuration & Deep Linking](wiki/Configuration_&_Deep_Linking)
+- [API Export Configuration & Deep Linking](wiki/Configuration-&-Deep-Linking)
 - [API Export JSON Format](wiki/API-Export---JSON-Format)
-- [Supported Data](wiki/Supported_Data)
+- [Supported Data](wiki/Supported-Data)
 - [Projects](wiki/Projects)
