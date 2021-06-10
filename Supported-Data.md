@@ -1,4 +1,4 @@
-# Supported Data
+# Supported Data Types
 
 ## Workouts
 
