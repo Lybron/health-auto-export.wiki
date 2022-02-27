@@ -21,3 +21,16 @@ Technologies: [Home Assistant](https://www.home-assistant.io), Node RED, InfluxD
 Create a backend for storing health metrics and workouts
 
 Technologies: Go, InfluxDB, Docker
+
+## [Apple Health Ingester](https://github.com/irvinlim/apple-health-ingester)
+
+Simple HTTP server written in Go that ingests data from Health Auto Export into multiple configurable storage backends.
+
+Technologies: Go, InfluxDB, LocalFile
+
+## [Automated Study & Health Tracking with Python](https://medium.com/@Gabrielefrattini/how-i-automated-and-optimized-my-study-performance-with-python-aa48b29e2a5)
+
+Investigate the relationship between study performance and health variables using a centralized dashboard.
+
+Technologies: Python, Pythonanywhere, Dropbox API, Tableau 
+
