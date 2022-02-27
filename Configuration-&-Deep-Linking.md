@@ -2,8 +2,9 @@
 
 ## General
 
-API Export has several configuration options to suit your needs.
+REST API Automations can be configured via customized deep links. This is great for use cases where you would like to integrate Health Auto Export with your own or a third-party platform
 
+## FAQ
 **How do I get the most detailed data?**
 
 To put it simply, if you want the most detailed data available, you should use the default settings for `Period` and `Aggregation`. This will provide second-by-second detail for Heart Rate.
@@ -13,6 +14,10 @@ To put it simply, if you want the most detailed data available, you should use t
 ### URL
 
 The destination URL of the POST request. Both `http` and `https` are allowed.
+
+### Name
+
+The display name of the automation.
 
 ### Headers
 
@@ -64,13 +69,17 @@ An API Export can be configured via URL scheme. This means if you'd like to buil
 
 Configuration of API Export fields is done via the following URL scheme:
 
-`com.HealthExport://apiexport`
+`com.HealthExport://automation`
 
 ### Parameters
 
 `url (required)`: 
 
 Enter a valid URL to send exported data.
+
+`name (optional`
+
+Enter a display name for the automation. The default name is "New Automation."
 
 `headers (optional)`:
 
@@ -98,12 +107,12 @@ The following are accepted values for setting the aggregation interval for data 
 - `minutes`
 - `hours`
 - `days`
-- `weeks
+- `weeks`
 - `months`
 - `years`
 
 ### Complete Example
 
-`com.HealthExport://apiexport?url=https://awesomeapi.com&headers=Authorization,123456Secret&format=json&period=previous7Days&interval=minutes`
+`com.HealthExport://automation?url=https://awesomeapi.com/user?xyz&name=AwesomeAPI&headers=Authorization,123456Secret&format=json&period=previous7Days&interval=minutes`
 
 
