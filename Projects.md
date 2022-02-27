@@ -32,5 +32,11 @@ Technologies: Go, InfluxDB, LocalFile
 
 Investigate the relationship between study performance and health variables using a centralized dashboard.
 
-Technologies: Python, Pythonanywhere, Dropbox API, Tableau 
+Technologies: Python, Pythonanywhere, Dropbox API, Tableau
+
+## [Glasshouse](https://leo-pfeiffer.github.io/glasshouse/) ([Frontend Repo](https://github.com/leo-pfeiffer/glasshouse) | [Backend Repo](https://github.com/leo-pfeiffer/glasshouse-backend))
+
+A data dashboard for everyday apps.
+
+Technologies: NodeJS, MongoDB, Google App Engine, Vue.js, Bulma CSS, Netlify, Spotify Web API, WakaTime API 
 
