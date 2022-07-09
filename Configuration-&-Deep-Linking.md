@@ -111,8 +111,25 @@ The following are accepted values for setting the aggregation interval for data 
 - `months`
 - `years`
 
+`syncinterval (optional)`:
+
+The following are accepted values for the sync cadence interval:
+
+- `minutes (Default)`
+- `hours`
+- `days`
+- `weeks`
+
+`syncquantity`:
+
+The following are acceptable value ranges corresponding to the associated interval:
+- `minutes`: `min: 5`, `max: 60`
+- `hours`: `min: 1`, `max: 24`
+- `days`: `min: 1`, `max: 7`
+- `weeks`: `min: 1`, `max: 1`
+
 ### Complete Example
 
-`com.HealthExport://automation?url=https://awesomeapi.com/user?xyz&name=AwesomeAPI&headers=Authorization,123456Secret&format=json&period=previous7Days&interval=minutes`
+`com.HealthExport://automation?url=https://awesomeapi.com/user?xyz&name=AwesomeAPI&headers=Authorization,123456Secret&format=json&period=previous7Days&interval=minutes&syncinterval=hours&syncquantity=1`
 
 
