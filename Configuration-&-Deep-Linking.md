@@ -122,7 +122,8 @@ The following are accepted values for the sync cadence interval:
 
 `syncquantity`:
 
-The following are acceptable value ranges corresponding to the associated interval:
+The following are acceptable value ranges corresponding to the associated interval. The `min` value is used as the default value for each case:
+
 - `minutes`: `min: 5`, `max: 60`
 - `hours`: `min: 1`, `max: 24`
 - `days`: `min: 1`, `max: 7`
