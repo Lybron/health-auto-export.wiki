@@ -38,7 +38,6 @@ The following is the full list of support health metrics.
 - Walking + Running Distance
 - Wheelchair Distance
 - Wheelchair Push Count
-- Wrist Temperature
 
 ### Body Measurements
 
@@ -48,6 +47,7 @@ The following is the full list of support health metrics.
 - Height
 - Lean Body Mass
 - Waist Circumference
+- Wrist Temperature
 
 ### Heart
 
