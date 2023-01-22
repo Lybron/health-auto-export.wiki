@@ -38,6 +38,7 @@ The following is the full list of support health metrics.
 - Walking + Running Distance
 - Wheelchair Distance
 - Wheelchair Push Count
+- Wrist Temperature
 
 ### Body Measurements
 
@@ -141,6 +142,7 @@ The following is the full list of support health metrics.
 
 ### Other
 
+- Alcohol Consumption
 - Blood Alcohol Content
 - Handwashing
 - Number of Times Fallen
