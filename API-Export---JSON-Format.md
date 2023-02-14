@@ -2,7 +2,7 @@
 
 JSON data exported will follow the format described below. All data will be encapsulated in a `data` object with `metrics` and `workouts` nodes containing health metrics and workouts respectively.
 
-```
+```json
 "data": {
     "metrics": <Array>,
     "workouts": <Array>
@@ -20,7 +20,7 @@ The `metrics` field is an array of objects, each containing data for a particula
 - `data`: `<Array>`
 
 The `data` array attached to a health metric will contain a quantity value that corresponds to the associated `units` value, along with a timestamp:
-```
+```json
 "data": [
     {
         "qty": <Number>,
@@ -31,7 +31,7 @@ The `data` array attached to a health metric will contain a quantity value that 
 
 ### Blood Pressure
 
-```
+```json
 "data": [
     {
         "date": <Date (yyyy-MM-dd HH:mm:ss Z)>,
@@ -43,7 +43,7 @@ The `data` array attached to a health metric will contain a quantity value that 
 
 ### Heart Rate
 
-```
+```json
 "data": [
     {
         "date": <Date (yyyy-MM-dd HH:mm:ss Z)>,
@@ -56,7 +56,7 @@ The `data` array attached to a health metric will contain a quantity value that 
 
 ### Sleep Analysis
 
-```
+```json
 "data": [
     {
         "date": <Date (yyyy-MM-dd)>,
@@ -74,7 +74,7 @@ The `data` array attached to a health metric will contain a quantity value that 
 
 ### Blood Glucose
 
-```
+```json
 "data": [
     {
         "date": <Date (yyyy-MM-dd HH:mm:ss Z)>,
@@ -86,7 +86,7 @@ The `data` array attached to a health metric will contain a quantity value that 
 
 ### Sexual Activity
 
-```
+```json
 "data": [
     {
         "date": <Date (yyyy-MM-dd HH:mm:ss Z)>,
@@ -99,7 +99,7 @@ The `data` array attached to a health metric will contain a quantity value that 
 
 ### Handwashing
 
-```
+```json
 "data": [
     {
         "date": <Date (yyyy-MM-dd HH:mm:ss Z)>,
@@ -111,7 +111,7 @@ The `data` array attached to a health metric will contain a quantity value that 
 
 ### Toothbrushing
 
-```
+```json
 "data": [
     {
         "date": <Date (yyyy-MM-dd HH:mm:ss Z)>,
@@ -129,11 +129,11 @@ Additional metadata gathered during the heart rate event is included for hear ra
 
 The `threshold` field is only included for high and low heart rate notifications)
 
-```
+```json
 [
     {
         "start": <Date (yyyy-MM-dd HH:mm:ss Z)>,
-        "end:: <Date (yyyy-MM-dd HH:mm:ss Z)>,
+        "end": <Date (yyyy-MM-dd HH:mm:ss Z)>,
         "threshold": <Number> (For high and low heart rate notifications)
         "heartRate": [
             {
@@ -167,11 +167,28 @@ The `threshold` field is only included for high and low heart rate notifications
 ]
 ```
 
+## Symptoms
+
+Health Auto Export supports all health symptoms data.
+
+```json
+[
+    {
+        "start": <Date (yyyy-MM-dd HH:mm:ss Z)>,
+        "end": <Date (yyyy-MM-dd HH:mm:ss Z)>,
+        "name": <String>,
+        "severity": <String>,
+        "userEntered": <Boolean>,
+        "source": <String>
+    }
+]
+```
+
 ## Workouts
 
 The `workouts` field is an array of objects, each containing data for a particular workout. Workouts follow a common structure. Units for a particular field can be variable, depending on user unit preferences (e.g. "kcal" vs "kJ"), and denoted as `<String>`, or units can fixed and expressed by a hardcoded value.
 
-```
+```json
 [
     {
         "name": <String>,
