@@ -121,6 +121,17 @@ The `data` array attached to a health metric will contain a quantity value that 
 ]
 ```
 
+### Insulin Delivery
+```json
+"data": [
+    {
+        "date": <Date (yyyy-MM-dd HH:mm:ss Z)>,
+        "qty": <Number>,
+        "reason":<String> ("Bolus" | "Basal")
+    }
+]
+```
+
 ### Heart Rate Notifications
 
 Heart Rate Notification data is structured quite differently from other health metric data. At the top level, there is information regarding the start and end of the event. An event threshold is included for high and low heart rate events. 
@@ -180,6 +191,38 @@ Health Auto Export supports all health symptoms data.
         "severity": <String>,
         "userEntered": <Boolean>,
         "source": <String>
+    }
+]
+```
+
+## ECG
+
+Health Auto Export supports ECG data export in the following format:
+
+```json
+[
+    {
+        "start": <Date (yyyy-MM-dd HH:mm:ss Z)>,
+        "end": <Date (yyyy-MM-dd HH:mm:ss Z)>,
+        "classification": <String> ("Sinus Rhythm" | "Atrial Fibrillation" | "High Heart Rate" | "Inconclusive Low Heart Rate" | "Inconclusive High Heart Rate" | "Inconclusive" | "Inconclusive Poor Recording" | "Inconclusive" | "Unrecognized" ),
+        "severity": <String>,
+        "averageHeartRate": <Number>,
+        "numberOfVoltageMeasurements": <Number>
+        "voltageMeasurements": Array<VoltageMeasurement>
+        "samplingFrequency": <Number> (Hz)
+        "source": <String>
+    }
+]
+```
+
+Voltage Measurement
+
+```json
+[
+    {
+        "date": <Date (yyyy-MM-dd HH:mm:ss Z)>,
+        "voltage": <Number>,
+        "units": <String>
     }
 ]
 ```
