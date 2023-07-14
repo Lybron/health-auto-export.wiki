@@ -83,18 +83,37 @@ Enter a display name for the automation. The default name is "New Automation."
 
 `headers (optional)`:
 
-Enter headers as a comma-separated list of key-value pairs. `Content-Type` headers are automatically applied according the selected format type.
+Enter headers as a comma-separated list of key-value pairs. `Content-Type` headers are automatically applied according the selected format type (e.g. `application/json`)
 
 `format (optional)`:
 
 Export format options are CSV and JSON. The default is JSON.
+
+- `json (Default)`
+- `csv`
+
+`datatype (optional)`:
+
+Set the type of data that will be exported by the automation:
+
+- `healthmetrics (Default)`
+- `workouts`
+- `symptoms`
+- `workouts`
+
+`aggregatedata (optional)`
+
+Export aggregated or disaggregated data (where available):
+
+- `true (Default)`
+- `false`
 
 `period (optional)`:
 
 The following are accepted values for setting the time span for data to be synced. The default is `none`.
 
 - `none (Default)`
-- `lastSync (Since Last Sync)`
+- `lastsync (Since Last Sync)`
 - `today (Today)`
 - `yesterday (Yesterday)`
 - `previous7Days (Previous 7 Days)`
@@ -120,7 +139,7 @@ The following are accepted values for the sync cadence interval:
 - `days`
 - `weeks`
 
-`syncquantity`:
+`syncquantity (optional)`:
 
 The following are acceptable value ranges corresponding to the associated interval. The `min` value is used as the default value for each case:
 
@@ -129,8 +148,15 @@ The following are acceptable value ranges corresponding to the associated interv
 - `days`: `min: 1`, `max: 7`
 - `weeks`: `min: 1`, `max: 1`
 
+`enabled (optional)`:
+
+Set an automation as enabled/disabled when imported. An automation will be disabled by default, giving the user ultimate control over their data.
+
+- `false (Default)`
+- `true`
+
 ### Complete Example
 
-`com.HealthExport://automation?url=https://awesomeapi.com/user?xyz&name=AwesomeAPI&headers=Authorization,123456Secret&format=json&period=previous7Days&interval=minutes&syncinterval=hours&syncquantity=1`
+`com.HealthExport://automation?url=https://example.com/user?123&headers=Authorization,123456&name=Test%20Link&format=json&period=lastsync&interval=minutes&enabled=true&datatype=workouts&aggregatedata=false&syncinterval=hours&syncquantity=5`
 
 
