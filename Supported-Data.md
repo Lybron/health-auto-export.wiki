@@ -16,6 +16,12 @@ Export workouts and associated metadata. Some data may be limited to specific wo
 - Workout Intensity
 - Swimming Stoke Count
 - Step Count
+- Cadence
+- Pace
+- Workout Intensity (MET)
+- Elevation
+- Weather Metadata
+- SWOLF Score
 
 ## Health Metrics
 
@@ -27,14 +33,21 @@ The following is the full list of support health metrics.
 - Apple Exercise Time
 - Apple Stand Hour
 - Apple Stand Time
-- Basal Energy Burned	
+- Basal Energy Burned
+- Cycling Cadence
 - Cycling Distance
+- Cycling Functional Threshold Power
+- Cycling Speed
 - Downhill Snow Sports Distance
 - Flights Climbed
+- Physical Effort
+- Running Power
+- Running Speed
 - Step Count
 - Swimming Stroke Count
 - Swimming Distance
 - VO2 Max
+- Underwater Depth
 - Walking + Running Distance
 - Wheelchair Distance
 - Wheelchair Push Count
@@ -51,6 +64,7 @@ The following is the full list of support health metrics.
 
 ### Heart
 
+- Cardio Recovery
 - Blood Pressure (Systolic/Diastolic)
 - Heart Rate
 - Heart Rate Variability
@@ -144,6 +158,10 @@ The following is the full list of support health metrics.
 
 - Alcohol Consumption
 - Blood Alcohol Content
+- Electrodermal Activity
 - Handwashing
 - Number of Times Fallen
+- Time in Daylight
 - Toothbrushing
+- Underwater Temperature
+- UV Exposure
