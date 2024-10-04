@@ -195,6 +195,24 @@ Health Auto Export supports all health symptoms data.
 ]
 ```
 
+## State of Mind
+
+Health Auto Export supports all State of Mind data.
+
+```json
+{
+    "id": String,
+    "start": String,
+    "end": String,
+    "kind": String,
+    "labels": Array<String>,
+    "associations": Array<String>,
+    "valence": Number,
+    "valenceClassification": Number,
+    "metadata": Object<String:String>
+}
+```
+
 ## ECG
 
 Health Auto Export supports ECG data export in the following format:
