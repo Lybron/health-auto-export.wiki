@@ -1,11 +1,17 @@
 # JSON Format
 
-JSON data exported will follow the format described below. All data will be encapsulated in a `data` object with `metrics` and `workouts` nodes containing health metrics and workouts respectively.
+JSON data exported will follow the format described below. All data will be encapsulated in a `data` object with arrays for each supported data type as inddicated below:
 
 ```json
 "data": {
     "metrics": <Array>,
-    "workouts": <Array>
+    "workouts": <Array>,
+    "stateOfMind": <Array>,
+    "medications": <Array>,
+    "symptoms": <Array>,
+    "cycleTracking": <Array>,
+    "ecg": <Array>,
+    "heartRateNotifications": <Array>
 }
 ```
 
@@ -20,6 +26,7 @@ The `metrics` field is an array of objects, each containing data for a particula
 - `data`: `<Array>`
 
 The `data` array attached to a health metric will contain a quantity value that corresponds to the associated `units` value, along with a timestamp:
+
 ```json
 "data": [
     {
@@ -56,21 +63,49 @@ The `data` array attached to a health metric will contain a quantity value that 
 
 ### Sleep Analysis
 
+Sleep data payloads may vary depending on if data aggregation is toggled on or off.
+
+#### Aggregated
+
 ```json
 "data": [
     {
         "date": <Date (yyyy-MM-dd)>,
+        "totalSleep": <Number>,
         "asleep": <Number>,
+        "core": <Number>,
+        "deep": <Number>,
+        "rem": <Number>,
         "sleepStart": <Date (yyyy-MM-dd HH:mm:ss Z)>,
         "sleepEnd": <Date (yyyy-MM-dd HH:mm:ss Z)>,
-        "sleepSource": <String>,
         "inBed": <Number>,
         "inBedStart": <Date (yyyy-MM-dd HH:mm:ss Z)>,
         "inBedEnd": <Date (yyyy-MM-dd HH:mm:ss Z)> ,
-        "inBedSource": <String>
     }
 ]
 ```
+
+#### Unaggregated
+
+```json
+"data": [
+    {
+        "startDate": <Date (yyyy-MM-dd)>,
+        "endDate": <Number>,
+        "qty": <Number>,
+        "value": <String> (Awake | Asleep* | In Bed | Core | REM | Deep | Unspecified),
+        "deep": <Number>,
+        "rem": <Number>,
+        "sleepStart": <Date (yyyy-MM-dd HH:mm:ss Z)>,
+        "sleepEnd": <Date (yyyy-MM-dd HH:mm:ss Z)>,
+        "inBed": <Number>,
+        "inBedStart": <Date (yyyy-MM-dd HH:mm:ss Z)>,
+        "inBedEnd": <Date (yyyy-MM-dd HH:mm:ss Z)> ,
+    }
+]
+```
+
+\*`Asleep` refers to an uncategorized sleep phase (rather than total time asleep). This may occur if the data source does not support sleep phase tracking.
 
 ### Blood Glucose
 
@@ -122,6 +157,7 @@ The `data` array attached to a health metric will contain a quantity value that 
 ```
 
 ### Insulin Delivery
+
 ```json
 "data": [
     {
@@ -132,9 +168,67 @@ The `data` array attached to a health metric will contain a quantity value that 
 ]
 ```
 
-### Heart Rate Notifications
+## Medications
 
-Heart Rate Notification data is structured quite differently from other health metric data. At the top level, there is information regarding the start and end of the event. An event threshold is included for high and low heart rate events. 
+```json
+{
+    "displayText": <String>,
+    "nickname": <String | undefined>,
+    "start": <Date (yyyy-MM-dd HH:mm:ss Z)>,
+    "end": <Date (yyyy-MM-dd HH:mm:ss Z) | undefined>,
+    "scheduledDate": <Date (yyyy-MM-dd HH:mm:ss Z) | undefined>,
+    "form": <String> ("Capsule" | "Cream" | "Device" | "Drops" | "Foam" | "Gel" | "Inhaler" | "Injection" | "Liquid" | "Lotion" | "Ointment" | "Patch" | "Powder" | "Spray" | "Suppository" | "Tablet" | "Topical" | "Unknown"),
+    "status": <String> ("Not Interacted" | "Notification Not Sent" | "Snoozed" | "Taken" | "Skipped" | "Not Logged" | "Unspecified"),
+    "isArchived": <Boolean>,
+    "dosage": <Number | undefined>
+    "codings": [
+        {
+            "code": <String>,
+            "system": <String>,
+            "version": <String | undefined>,
+        }
+    ]
+}
+```
+
+## Symptoms
+
+Health Auto Export supports all health symptoms data.
+
+```json
+[
+    {
+        "start": <Date (yyyy-MM-dd HH:mm:ss Z)>,
+        "end": <Date (yyyy-MM-dd HH:mm:ss Z)>,
+        "name": <String>,
+        "severity": <String>,
+        "userEntered": <Boolean>,
+        "source": <String>
+    }
+]
+```
+
+## State of Mind
+
+Health Auto Export supports all State of Mind data.
+
+```json
+{
+    "id": String,
+    "start": String,
+    "end": String,
+    "kind": String,
+    "labels": Array<String>,
+    "associations": Array<String>,
+    "valence": Number,
+    "valenceClassification": Number,
+    "metadata": Object<String:String>
+}
+```
+
+## Heart Rate Notifications
+
+Heart Rate Notification data is structured quite differently from other health metric data. At the top level, there is information regarding the start and end of the event. An event threshold is included for high and low heart rate events.
 
 Additional metadata gathered during the heart rate event is included for hear rate and heart rate variation.
 
@@ -178,41 +272,6 @@ The `threshold` field is only included for high and low heart rate notifications
 ]
 ```
 
-## Symptoms
-
-Health Auto Export supports all health symptoms data.
-
-```json
-[
-    {
-        "start": <Date (yyyy-MM-dd HH:mm:ss Z)>,
-        "end": <Date (yyyy-MM-dd HH:mm:ss Z)>,
-        "name": <String>,
-        "severity": <String>,
-        "userEntered": <Boolean>,
-        "source": <String>
-    }
-]
-```
-
-## State of Mind
-
-Health Auto Export supports all State of Mind data.
-
-```json
-{
-    "id": String,
-    "start": String,
-    "end": String,
-    "kind": String,
-    "labels": Array<String>,
-    "associations": Array<String>,
-    "valence": Number,
-    "valenceClassification": Number,
-    "metadata": Object<String:String>
-}
-```
-
 ## ECG
 
 Health Auto Export supports ECG data export in the following format:
@@ -245,7 +304,7 @@ Voltage Measurement
 ]
 ```
 
-## Workouts
+## Workouts v1
 
 The `workouts` field is an array of objects, each containing data for a particular workout. Workouts follow a common structure. Units for a particular field can be variable, depending on user unit preferences (e.g. "kcal" vs "kJ"), and denoted as `<String>`, or units can fixed and expressed by a hardcoded value.
 
