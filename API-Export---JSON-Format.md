@@ -304,9 +304,94 @@ Voltage Measurement
 ]
 ```
 
-## Workouts v1
+## Workouts
 
 The `workouts` field is an array of objects, each containing data for a particular workout. Workouts follow a common structure. Units for a particular field can be variable, depending on user unit preferences (e.g. "kcal" vs "kJ"), and denoted as `<String>`, or units can fixed and expressed by a hardcoded value.
+
+### Workouts v2
+
+```json
+{
+  "id": <String>,
+  "name": <String>,
+  "start": <Date (yyyy-MM-dd HH:mm:ss Z)>,
+  "end": <Date (yyyy-MM-dd HH:mm:ss Z)>,
+  "duration": <Number (seconds)>,
+
+
+  // Optional fields
+  "location": <String | undefined>, ("Indoor" | "Outdoor" | "Pool" | "Open Water")
+  "activeEnergyBurned": { "qty": <Number>, "units": <String> } | undefined>,
+  "intensity": { "qty": <Number>, "units": "MET" } | undefined>,
+  "distance": { "qty": <Number>, "units": <String ("mi" | "km")> } | undefined>,
+  "temperature": { "qty": <Number>, "units": <String ("degF" | "degC")> } | undefined>,
+  "humidity": { "qty": <Number>, "units": "%" } | undefined>,
+  "avgSpeed": { "qty": <Number>, "units": <String ("mph" | "kmph")> } | undefined>,
+  "maxSpeed": { "qty": <Number>, "units": <String ("mph" | "kmph")> } | undefined>,
+  "elevationUp": { "qty": <Number>, "units": <String ("ft" | "m")> } | undefined>,
+  "elevationDown": { "qty": <Number>, "units": <String ("ft" | "m")> } | undefined>,
+  "lapLength": { "qty": <Number>, "units": <String ("mi" | "km")> } | undefined>,
+  "strokeStyle": <String | undefined> ("Backstroke" | "Breaststroke" | "Butterfly" | "Freestyle" | "Mixed" | "Kickboard" | "Uknown"),
+  "swolfScore": <Number | undefined>>,
+  "salinity": <String | undefined> ("Fresh Water" | "Salt Water"),
+  "activeEnergy": <Array(QuntityData) | undefined>,
+  "basalEnergy": <Array(QuntityData) | undefined>,
+  "cyclingCadence": <Array(QuntityData) | undefined>,
+  "cyclingDistance": <Array(QuntityData) | undefined>,
+  "cyclingPower": <Array(QuntityData) | undefined>,
+  "cyclingSpeed": <Array(QuntityData) | undefined>,
+  "swimDistance": <Array(QuntityData) | undefined>,
+  "swimStroke": <Array(QuntityData) | undefined>,
+  "stepCount": <Array(QuntityData) | undefined>,
+  "walkingAndRunningDistance": <Array(QuntityData) | undefined>,
+  "heartRateData": <Array(HeartRateData) | undefined>,
+  "heartRateRecovery": <Array(HeartRateData) | undefined>,
+  "metadata": <String:Any | undefined>,
+  "route": <Array(Location) | undefined>
+}
+```
+
+**QuntityData**
+
+```json
+{
+    "date": <String (yyyy-MM-dd HH:mm:ss Z)>,
+    "qty": <Number>,
+    "units": <Stirng>,
+    "source": <String>
+}
+```
+
+**Heart Rate Data**
+
+```json
+{
+    "date": <String (yyyy-MM-dd HH:mm:ss Z)>,
+    "Min": <Number>,
+    "Avg": <Number>,
+    "Max": <Number>,
+    "units": <String>,
+}
+```
+
+**Location**
+
+```json
+{
+    "latitude": <Number>,
+    "longitude": <Number>,
+    "altitude": <Number>,
+    "course": <Number>,
+    "courseAccuracy": <Number>,
+    "horizontalAccuracy": <Number>,
+    "verticalAccuracy": <Number>,
+    "timestamp": <String>,
+    "speed": <Number>,
+    "speedAccuracy": <Number>
+}
+```
+
+### Workouts v1
 
 ```json
 [
