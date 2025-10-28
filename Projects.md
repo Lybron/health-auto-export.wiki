@@ -4,6 +4,12 @@ Here you'll find a list of projects made by Health Auto Export users demonstrati
 
 Get in touch if you'd like to make a submission.
 
+## [Health Lake Architecture](https://sumant-28.github.io/posts/architecture/)
+
+Create a personalized health dashboard and data lake.
+
+Technologies: AWS, DuckDB, Streamlit
+
 ## [Taking Control of My Personal Health Data](https://cleverdevil.io/2021/taking-control-of-my-personal-health-data)
 
 Build a dashboard for your health metrics and activity.
