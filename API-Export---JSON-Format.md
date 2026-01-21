@@ -321,9 +321,12 @@ The `workouts` field is an array of objects, each containing data for a particul
 
   // Optional fields
   "location": <String | undefined>, ("Indoor" | "Outdoor" | "Pool" | "Open Water")
+  "isIndoor": <Boolean | undefined>,
   "activeEnergyBurned": { "qty": <Number>, "units": <String> } | undefined>,
+  "totalEnergy": { "qty": <Number>, "units": <String> } | undefined>,
   "intensity": { "qty": <Number>, "units": "MET" } | undefined>,
   "distance": { "qty": <Number>, "units": <String ("mi" | "km")> } | undefined>,
+  "speed": { "qty": <Number>, "units": <String ("mph" | "kmph")> } | undefined>,
   "temperature": { "qty": <Number>, "units": <String ("degF" | "degC")> } | undefined>,
   "humidity": { "qty": <Number>, "units": "%" } | undefined>,
   "avgSpeed": { "qty": <Number>, "units": <String ("mph" | "kmph")> } | undefined>,
@@ -331,19 +334,26 @@ The `workouts` field is an array of objects, each containing data for a particul
   "elevationUp": { "qty": <Number>, "units": <String ("ft" | "m")> } | undefined>,
   "elevationDown": { "qty": <Number>, "units": <String ("ft" | "m")> } | undefined>,
   "lapLength": { "qty": <Number>, "units": <String ("mi" | "km")> } | undefined>,
-  "strokeStyle": <String | undefined> ("Backstroke" | "Breaststroke" | "Butterfly" | "Freestyle" | "Mixed" | "Kickboard" | "Uknown"),
-  "swolfScore": <Number | undefined>>,
+  "strokeStyle": <String | undefined> ("Backstroke" | "Breaststroke" | "Butterfly" | "Freestyle" | "Mixed" | "Kickboard" | "Unknown"),
+  "swolfScore": <Number | undefined>,
   "salinity": <String | undefined> ("Fresh Water" | "Salt Water"),
-  "activeEnergy": <Array(QuntityData) | undefined>,
-  "basalEnergy": <Array(QuntityData) | undefined>,
-  "cyclingCadence": <Array(QuntityData) | undefined>,
-  "cyclingDistance": <Array(QuntityData) | undefined>,
-  "cyclingPower": <Array(QuntityData) | undefined>,
-  "cyclingSpeed": <Array(QuntityData) | undefined>,
-  "swimDistance": <Array(QuntityData) | undefined>,
-  "swimStroke": <Array(QuntityData) | undefined>,
-  "stepCount": <Array(QuntityData) | undefined>,
-  "walkingAndRunningDistance": <Array(QuntityData) | undefined>,
+  "totalSwimmingStrokeCount": { "qty": <Number>, "units": "count" } | undefined>,
+  "activeEnergy": <Array(QuantityData) | undefined>,
+  "basalEnergy": <Array(QuantityData) | undefined>,
+  "cyclingCadence": <Array(QuantityData) | undefined>,
+  "cyclingDistance": <Array(QuantityData) | undefined>,
+  "cyclingPower": <Array(QuantityData) | undefined>,
+  "cyclingSpeed": <Array(QuantityData) | undefined>,
+  "swimDistance": <Array(QuantityData) | undefined>,
+  "swimStroke": <Array(QuantityData) | undefined>,
+  "stepCount": <Array(QuantityData) | undefined>,
+  "stepCadence": { "qty": <Number>, "units": "spm" } | undefined>,
+  "flightsClimbed": { "qty": <Number>, "units": "count" } | undefined>,
+  "swimCadence": { "qty": <Number>, "units": "spm" } | undefined>,
+  "walkingAndRunningDistance": <Array(QuantityData) | undefined>,
+  "heartRate": { "min": { "qty": <Number>, "units": <String> }, "avg": { "qty": <Number>, "units": <String> }, "max": { "qty": <Number>, "units": <String> } } | undefined>,
+  "maxHeartRate": { "qty": <Number>, "units": <String> } | undefined>,
+  "avgHeartRate": { "qty": <Number>, "units": <String> } | undefined>,
   "heartRateData": <Array(HeartRateData) | undefined>,
   "heartRateRecovery": <Array(HeartRateData) | undefined>,
   "metadata": <String:Any | undefined>,
@@ -351,14 +361,14 @@ The `workouts` field is an array of objects, each containing data for a particul
 }
 ```
 
-**QuntityData**
+**QuantityData**
 
 ```json
 {
     "date": <String (yyyy-MM-dd HH:mm:ss Z)>,
     "qty": <Number>,
-    "units": <Stirng>,
-    "source": <String>
+    "units": <String>,
+    "source": <String | undefined>
 }
 ```
 
@@ -371,6 +381,7 @@ The `workouts` field is an array of objects, each containing data for a particul
     "Avg": <Number>,
     "Max": <Number>,
     "units": <String>,
+    "source": <String | undefined>
 }
 ```
 
